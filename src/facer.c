@@ -1495,12 +1495,7 @@ static acpi_status AMW0_set_u32(u32 value, u32 cap)
 			return AE_BAD_PARAMETER;
 		switch (quirks->brightness) {
 		default:
-			status = ec_write(0x83, value);
-			if (status)
-				return status;
-			break;
-		default:
-			return AE_BAD_PARAMETER;
+			return ec_write(0x83, value);
 		}
 		break;
 	default:
